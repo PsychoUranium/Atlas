@@ -21,7 +21,7 @@ def insert_log(spark: SparkSession, schema_name: str, table_name: str, max_times
             .withColumn("insert_dt", current_timestamp())
         
         # Write into JOB_CONTROL table
-        df_processed.write.format("delta").mode("append").saveAsTable("dw_gold.job_control")
+        df_processed.write.format("delta").mode("append").saveAsTable("edw.job_control")
         return True
     except Exception as e:
         return False
@@ -31,7 +31,7 @@ def insert_log(spark: SparkSession, schema_name: str, table_name: str, max_times
 def get_max_timestamp(spark: SparkSession, schema_name: str, table_name: str) -> str:
     try:
         # Read the job control table
-        df = spark.read.table("dw_gold.job_control")
+        df = spark.read.table("edw.job_control")
         
         # Get the max_timestamp, if null then return default low value
         df_max_timestamp = df.where(f"schema_name = '{schema_name}' and table_name = '{table_name}'") \
@@ -63,7 +63,7 @@ def delete_log(spark: SparkSession, schema_name: str, table_name: str) -> bool:
 def truncate_logs(spark: SparkSession) -> bool:
     try:
         # Read Delta table
-        dt = DeltaTable.forName(spark, "dw_gold.job_control")
+        dt = DeltaTable.forName(spark, "edw.job_control")
         
         # delete table data and vaccumm to 0
         spark.conf.set("spark.databricks.delta.retentionDurationCheck.enabled", False)

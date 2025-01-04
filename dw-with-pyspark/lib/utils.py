@@ -42,3 +42,4 @@ def get_rundate() -> str:
     except Exception as e:
         print(e)
         return "19000101"
+
