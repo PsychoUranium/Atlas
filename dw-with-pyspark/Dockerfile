@@ -59,7 +59,7 @@ RUN pip install delta-spark==2.2.0
 RUN pip install boto3
 
 # Change to working directory and clone git repo
-WORKDIR /Users/rshukla/Documents/P/Atlas/dw-with-pyspark
+WORKDIR /home/jupyter
 
 # Clone Ease with Apache Spark Repo to Start
 RUN git clone https://github.com/PsychoUranium/Atlas.git
